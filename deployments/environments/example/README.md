@@ -26,18 +26,16 @@ You will never need to edit this main file after creating the symlink. Leave it 
 Create a `versions.tf` in the environment directory with the appropriate versions. We recommend the following:
 ```
 terraform {
-  required_version = ">= 0.14.11"
+  required_version = ">= 1.3.6"
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 3.38.0"
+      version = ">= 5.26.0, < 6.0.0"
     }
   }
 }
 ```
-
-Although you may use Terraform 1.0+. That'll probably be fine?
 
 ### `_backend.tf`
 The first "complicated" file you'll need to set up is `_backend.tf` which describes how the Terraform state will be stored.

@@ -1,5 +1,5 @@
 module "santa_api" {
-  source = "github.com/airbnb/rudolph//deployments/terraform_modules/santa_api"
+  source = "github.com/airbnb/rudolph//deployments/terraform_modules/santa_api?ref=v1.0.8"
 
   prefix                             = var.prefix
   org                                = var.org
