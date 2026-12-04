@@ -28,10 +28,10 @@ rm -rf $BUILD_DIR
 echo "*** compiling application binaries... ***"
 
 echo "  compiling api in linux:arm64..."
-GOOS=linux GOARCH=arm64 go build -o $LINUX_BUILD_DIR_API/bootstrap $APPS_DIR/api
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o $LINUX_BUILD_DIR_API/bootstrap $APPS_DIR/api
 
 echo "  compiling authorizer in linux:arm64..."
-GOOS=linux GOARCH=arm64 go build -o $LINUX_BUILD_DIR_AUTHORIZER/bootstrap $APPS_DIR/authorizer
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o $LINUX_BUILD_DIR_AUTHORIZER/bootstrap $APPS_DIR/authorizer
 
 if [ "$(uname)" == "Darwin" ]; then
     echo "  compiling cross-compatible macOS cli..."
