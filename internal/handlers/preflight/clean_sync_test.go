@@ -65,6 +65,27 @@ func Test_machineIDToInt(t *testing.T) {
 	}
 }
 
+func Test_determineCleanSyncByRuleCount(t *testing.T) {
+	tests := []struct {
+		comment           string
+		request           PreflightRequest
+		expectToCleanSync bool
+	}{
+		{"No rules", PreflightRequest{}, true},
+		{"Only binary rules", PreflightRequest{BinaryRuleCount: 1}, false},
+		{"Only certificate rules", PreflightRequest{CertificateRuleCount: 1}, false},
+		{"Only compiler rules", PreflightRequest{CompilerRuleCount: 1}, false},
+		{"Only transitive rules", PreflightRequest{TransitiveRuleCount: 1}, false},
+		{"Only CDHash rules", PreflightRequest{CDHashRuleCount: 1}, false},
+		{"Only TeamID rules", PreflightRequest{TeamIDRuleCount: 1}, false},
+		{"Only SigningID rules", PreflightRequest{SigningIDRuleCount: 1}, false},
+	}
+
+	for _, tc := range tests {
+		assert.Equal(t, tc.expectToCleanSync, determineCleanSyncByRuleCount(&tc.request), tc.comment)
+	}
+}
+
 func Test_determinePeriodicRefreshCleanSync(t *testing.T) {
 	// Uses the daysToElapseUntilRefreshCleanSync = 7
 	type test struct {
