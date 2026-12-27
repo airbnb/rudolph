@@ -100,7 +100,7 @@ func runCsvExport(
 	csvRules := make(chan []string)
 
 	header := []string{
-		"sha256",
+		"identifier",
 		"type",
 		"policy",
 		"custom_msg",
